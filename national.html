@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>National League Stadiums</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+<div class="wrapper">
+
+<header>
+<h1>National League Stadiums</h1>
+</header>
+
+<nav>
+<a href="index.html">Home</a> |
+<a href="american.html">American Teams</a> |
+<a href="national.html">National Teams</a> |
+<a href="hall.html">Hall of Fame</a>
+</nav>
+
+<main>
+
+<h2>The Stadiums by State!</h2>
+
+<div id="league-map"></div>
+
+<h3><strong>National East:</strong></h3>
+
+<div class="centerbox">
+
+<div id="turner">
+<p>Turner Field</p>
+<img src="braves.jpg" width="475" height="375" alt="Turner Field">
+<p>Atlanta Braves vs St. Louis Cardinals - Jul 04, 06.
+Sect - 122L Row - 25 Seat - 108</p>
+</div>
+
+<div id="dolphin">
+<p>Dolphin Stadium -- Before they moved and became Miami</p>
+<img src="marlins.jpg" width="575" height="475" alt="Dolphin Stadium">
+<p>Miami (Florida) Marlins vs Boston Red Sox - Jul 02, 06.
+Sect - 101 Row - 25 Seat - 6</p>
+</div>
+
+<div id="shea">
+<p>Shea Stadium</p>
+<img src="mets.jpg" width="575" height="375" alt="Shea Stadium">
+<p>The Final Season - Mets vs. Rockies - Jul 12, 08.
+Upper: Sect - 28 Row - 800A Seat - 5</p>
+</div>
+
+<div id="citizens">
+<p>Citizens Bank Park</p>
+<img src="phillies.jpg" width="575" height="375" alt="Citizens Bank Park">
+<p>Philadelphia Phillies vs St. Louis Cardinals - Jul 10, 08.
+Sect - 139 Row - 20 Seat - 6</p>
+</div>
+
+<div id="nationals">
+<p>Olympic Stadium -- Old Stadium - Before becoming the Nationals</p>
+<img src="expos.jpg" width="550" height="375" alt="Olympic Stadium">
+
+<p>Nationals Park -- New Stadium - After they became the Nationals</p>
+<img src="nationals.jpg" width="475" height="375" alt="Nationals Park">
+
+<p>Expos vs Marlins - Jul 24, 04.
+Sect - 109 Row - QQ Seat - 10<br>
+Washington Nationals vs Houston Astros - Jul 11, 08.
+Sect - 134U Row - HH Seat - 19</p>
+</div>
+
+</div>
+
+<h3><strong>National Central:</strong></h3>
+
+<div class="centerbox">
+
+<div id="milwaukee">
+<p>Milwaukee County Stadium</p>
+<img src="brewers.jpg" width="475" height="375" alt="Milwaukee County Stadium">
+<p>Milwaukee Brewers vs Chicago Cubs - Jul 02, 00.
+Sect - LGL 18 Row - 8 Seat - 11</p>
+</div>
+
+<div id="wrigley">
+<p>Wrigley Field</p>
+<img src="cubs.jpg" width="475" height="375" alt="Wrigley Field">
+<p>Chicago Cubs vs Pittsburgh Pirates - Jul 03, 00.
+Aisle - 213 Row - 16 - Seat - 3</p>
+</div>
+
+<div id="busch">
+<p>Busch Stadium</p>
+<img src="cardinals.jpg" width="475" height="375" alt="Busch Stadium">
+<p>Cardinals vs Reds - Jul 04, 00.
+Sect - 280 Row - 10 Seat - 10</p>
+</div>
+
+<div id="cinergy">
+<p>Cinergy Field</p>
+<img src="reds.jpg" width="475" height="375" alt="Cinergy Field">
+<p>Reds vs Rockies - Aug 11, 01.
+Aisle - 158 Row - 1 Seat - 101</p>
+</div>
+
+<div id="pnc">
+<p>PNC Park</p>
+<img src="pirates.jpg" width="475" height="375" alt="PNC Park">
+<p>Montreal Expos vs Pittsburgh Pirates - Jul 20, 04.
+Sect - 119 Row - S Seat - 25</p>
+</div>
+
+</div>
+
+<h3><strong>National West:</strong></h3>
+
+<div class="centerbox">
+
+<div id="bankone">
+<p>Bank One Ballpark</p>
+<img src="diamondbacks.jpg" width="475" height="375" alt="Bank One Ballpark">
+<p>Arizona Diamondbacks vs Florida Marlins - Aug 09, 02</p>
+</div>
+
+<div id="coors">
+<p>Coors Field</p>
+<img src="rockies.jpg" width="475" height="375" alt="Coors Field">
+<p>Chicago Cubs vs Colorado Rockies - Aug 11, 02.
+Sect - 146 Row - 30 Seat - 14</p>
+</div>
+
+<div id="dodger">
+<p>Dodger Stadium</p>
+<img src="dodgers.jpg" width="475" height="375" alt="Dodger Stadium">
+<p>Dodgers vs Pirates - Aug 07, 02.
+Aisle - 31 Row - C Seat - 120</p>
+</div>
+
+<div id="qualcomm">
+<p>Qualcomm Stadium</p>
+<img src="padres.jpg" width="475" height="375" alt="Qualcomm Stadium">
+<p>San Diego Padres vs Philadelphia Phillies - Aug 08, 02.
+Sect - Field 38 Row - 18 Seat - 3</p>
+</div>
+
+<div id="pacbell">
+<p>Pacific Bell Park</p>
+<img src="giants.jpg" width="475" height="375" alt="Pacific Bell Park">
+<p>San Francisco Giants vs Chicago Cubs - Aug 06, 02.
+View Reserved: Sect - 304 Row - 13 - Seat - 21</p>
+</div>
+
+</div>
+
+<div class="centerbox">
+<a href="index.html">
+<img src="orioles.jpg" width="90" height="90" alt="Baltimore Orioles">
+<p>Baltimore Orioles</p>
+</a>
+</div>
+
+</main>
+
+<footer>
+<small>
+Major League Baseball<br>
+Copyright 2026
+</small>
+</footer>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+// National League stadium information
+const NL_STADIUMS = [
+
+    // National Central
+    {
+      id: 'milwaukee',
+      name: 'Milwaukee County Stadium',
+      date: '07/02/2000',
+      coords: [43.0282, -87.9739],
+      image: 'brewers.jpg',
+      note: 'Brewers vs. Cubs (Sect LGL 18, Row 8, Seat 11)',
+      pinFirst: true
+    },
+    {
+      id: 'wrigley',
+      name: 'Wrigley Field',
+      date: '07/03/2000',
+      coords: [41.9484, -87.6553],
+      image: 'cubs.jpg',
+      note: 'Cubs vs. Pirates (Aisle 213, Row 16, Seat 3)'
+    },
+    {
+      id: 'busch',
+      name: 'Busch Stadium (II)',
+      date: '07/04/2000',
+      coords: [38.6238, -90.1925],
+      image: 'cardinals.jpg',
+      note: 'Cardinals vs. Reds (Sect 280, Row 10, Seat 10)'
+    },
+    {
+      id: 'cinergy',
+      name: 'Cinergy Field',
+      date: '08/11/2001',
+      coords: [39.0967, -84.5083],
+      image: 'reds.jpg',
+      note: 'Reds vs. Rockies (Aisle 158, Row 1, Seat 101)'
+    },
+    {
+      id: 'pnc',
+      name: 'PNC Park',
+      date: '07/20/2004',
+      coords: [40.4469, -80.0057],
+      image: 'pirates.jpg',
+      note: 'Expos vs. Pirates (Sect 119, Row S, Seat 25)'
+    },
+
+    // National East
+    {
+      id: 'turner',
+      name: 'Turner Field',
+      date: '07/04/2006',
+      coords: [33.7353, -84.3895],
+      image: 'braves.jpg',
+      note: 'Braves vs. Cardinals (Sect 122L, Row 25, Seat 108)'
+    },
+    {
+      id: 'dolphin',
+      name: 'Dolphin Stadium',
+      date: '07/02/2006',
+      coords: [25.9580, -80.2389],
+      image: 'marlins.jpg',
+      note: 'Marlins vs. Red Sox (Sect 101, Row 25, Seat 6)'
+    },
+    {
+      id: 'shea',
+      name: 'Shea Stadium',
+      date: '07/12/2008',
+      coords: [40.7556, -73.8481],
+      image: 'mets.jpg',
+      note: 'Final Season: Mets vs. Rockies (Upper Sect 28, Row 800A, Seat 5)'
+    },
+    {
+      id: 'citizens',
+      name: 'Citizens Bank Park',
+      date: '07/10/2008',
+      coords: [39.9061, -75.1665],
+      image: 'phillies.jpg',
+      note: 'Phillies vs. Cardinals (Sect 139, Row 20, Seat 6)'
+    },
+    {
+      id: 'nationals',
+      name: 'Olympic Stadium / Nationals Park',
+      date: '07/24/2004 & 07/11/2008',
+      coords: [38.8730, -77.0074],
+      image: 'nationals.jpg',
+      note: 'Expos vs. Marlins (2004) & Nationals vs. Astros (2008)'
+    },
+
+    // National West
+    {
+      id: 'bankone',
+      name: 'Bank One Ballpark',
+      date: '08/09/2002',
+      coords: [33.4453, -112.0667],
+      image: 'diamondbacks.jpg',
+      note: 'Diamondbacks vs. Marlins'
+    },
+    {
+      id: 'coors',
+      name: 'Coors Field',
+      date: '08/11/2002',
+      coords: [39.7559, -104.9942],
+      image: 'rockies.jpg',
+      note: 'Cubs vs. Rockies (Sect 146, Row 30, Seat 14)'
+    },
+    {
+      id: 'dodger',
+      name: 'Dodger Stadium',
+      date: '08/07/2002',
+      coords: [34.0739, -118.2400],
+      image: 'dodgers.jpg',
+      note: 'Dodgers vs. Pirates (Aisle 31, Row C, Seat 120)'
+    },
+    {
+      id: 'qualcomm',
+      name: 'Qualcomm Stadium',
+      date: '08/08/2002',
+      coords: [32.7831, -117.1196],
+      image: 'padres.jpg',
+      note: 'Padres vs. Phillies (Sect Field 38, Row 18, Seat 3)'
+    },
+    {
+      id: 'pacbell',
+      name: 'Pacific Bell Park',
+      date: '08/06/2002',
+      coords: [37.7786, -122.3893],
+      image: 'giants.jpg',
+      note: 'Giants vs. Cubs (View Reserved Sect 304, Row 13, Seat 21)'
+    }
+
+];
+
+// Initialize the National League map
+const map = L.map('league-map').setView([39.8, -98.5], 4);
+
+// OpenStreetMap tile layer
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+
+// Add stadium markers and popups
+const bounds = [];
+let startMarker = null;
+
+NL_STADIUMS.forEach(s => {
+
+    const marker = L.marker(s.coords).addTo(map);
+
+    marker.bindPopup(
+        `<strong>${s.name}</strong><br>` +
+        `Visited: ${s.date}<br>` +
+        `<img src="${s.image}" alt="${s.name}" class="popup-img"><br>` +
+        `${s.note}<br>` +
+        `<a href="#${s.id}">Jump to recap</a>`
+    );
+
+    bounds.push(s.coords);
+
+    if (s.pinFirst) {
+        startMarker = marker;
+    }
+
+});
+
+// Fit map to all 15 stadium locations
+map.fitBounds(bounds, {
+    padding: [30, 30]
+});
+
+// Open Milwaukee County Stadium popup first
+if (startMarker) {
+    startMarker.openPopup();
+}
+
+</script>
+
+</body>
+</html>

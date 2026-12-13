@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hall of Fame</title>
+
+<link href="style.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+<div class="wrapper">
+
+<header>
+<h1>The Hall of Fame</h1>
+</header>
+
+<nav>
+<a href="index.html">Home</a> |
+<a href="american.html">American Teams</a> |
+<a href="national.html">National Teams</a> |
+<a href="hall.html">Hall of Fame</a>
+</nav>
+
+<main>
+
+<h2>The Finale!</h2>
+
+<div id="hof-map"></div>
+<p>TEST: Hall of Fame map page updated.</p>
+<div class="centerbox">
+<img src="halloffame.jpg" width="475" height="375" alt="Hall of Fame">
+<p>Cooperstown, New York</p>
+</div>
+
+<h3><strong>The Songs during the 7th inning stretch:</strong></h3>
+
+<ol>
+<li>Stadium Songs: Baltimore O’s — Thank God I’m A Country Boy</li>
+<li>Stadium Songs: Texas Rangers — Cotton Eyed Joe</li>
+<li>Stadium Songs: Red Sox — Sweet Caroline</li>
+<li>Stadium Songs: White Sox — Let’s Go, Go Go White Sox</li>
+<li>Stadium Songs: Angels — Build Me Up Buttercup</li>
+<li>Stadium Songs: Astros — Deep in the Heart of Texas</li>
+<li>Stadium Songs: Blue Jays — OK Blue Jays</li>
+</ol>
+
+<h3><strong>The Chorus:</strong></h3>
+
+<p>
+"Take me out to the ball game,<br>
+Take me out with the crowd.<br>
+Buy me some peanuts and cracker jack,<br>
+I don't care if I never get back,<br>
+Let me root, root, root for the home team,<br>
+If they don't win it's a shame.<br>
+For it's one, two, three strikes, you're out,<br>
+At the old ball game."
+</p>
+
+<p>This is an example of one of the songs that is played during the seventh inning stretch.</p>
+
+<div class="video-container">
+<iframe
+src="https://www.youtube.com/embed/dQ1LWl5aPMY"
+title="Seventh Inning Stretch Baseball Song"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+allowfullscreen>
+</iframe>
+</div>
+
+<p>
+<a href="https://www.youtube.com/watch?v=dQ1LWl5aPMY"
+target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+</p>
+
+<p>
+Among the numbers that are retired, there will always be one that will stand out forever in baseball history — Number 42 — because Jackie Robinson wore this when he broke the color barrier while playing for the Dodgers.
+</p>
+
+<p>
+So I leave you with this note: whenever you feel like just kicking back and want to enjoy America's pastime, gather round the TV and tune in, or gather your friends, travel the distance to your local stadium, and enjoy!
+</p>
+
+<div class="centerbox">
+<img src="baseball.jpg" width="175" height="125" alt="Baseball">
+</div>
+
+<p>
+After I was done collecting team T-shirts, I had my mom turn them into a quilt. This is the end result. In the middle of the quilt there is a square that reads "Thanks for the memories Grandpa!"
+</p>
+
+<div class="centerbox">
+<img src="quilt.jpg" width="475" height="350" alt="Quilt">
+</div>
+
+<div class="centerbox">
+<a href="index.html">
+<img src="orioles.jpg" width="90" height="90" alt="Orioles logo">
+<p>Baltimore Orioles</p>
+</a>
+</div>
+
+</main>
+
+<footer>
+<small>
+Major League Baseball<br>
+Copyright 2026
+</small>
+</footer>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+const hofCoords = [42.6999, -74.9233];
+
+// Initialize the Hall of Fame map
+const map = L.map('hof-map').setView(hofCoords, 13);
+
+// OpenStreetMap tile layer
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+
+// Hall of Fame marker
+const marker = L.marker(hofCoords).addTo(map);
+
+marker.bindPopup(
+    `<strong>National Baseball Hall of Fame</strong><br>` +
+    `25 Main St, Cooperstown, NY<br>` +
+    `<img src="halloffame.jpg" alt="Hall of Fame" class="popup-img"><br>` +
+    `The Finale of the Road Trip!`
+).openPopup();
+
+</script>
+
+</body>
+</html>

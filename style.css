@@ -1,0 +1,189 @@
+
+@charset "UTF-8";
+/* CSS Document */
+
+/* =================================
+   GENERAL PAGE LAYOUT
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.wrapper {
+  width: 80%;
+  margin: 0 auto;
+}
+
+/* =================================
+   HEADINGS
+================================= */
+
+h1 {
+  color: #654321;
+  font-size: 300%;
+  text-align: center;
+}
+
+h2 {
+  color: navy;
+  text-align: center;
+}
+
+h3 {
+  text-align: center;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+header {
+  background-image: url("wood.jpg");
+  background-position: center;
+  background-size: cover;
+  padding: 2% 5%;
+  text-align: center;
+}
+
+/* =================================
+   NAVIGATION
+================================= */
+
+nav {
+  background-color: khaki;
+  padding: 1% 2%;
+  text-align: center;
+}
+
+nav a {
+  color: #333333;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+main {
+  background-color: darkorange;
+  padding: 2% 5%;
+}
+
+/* =================================
+   STADIUM CONTENT AND PHOTOGRAPHS
+================================= */
+
+.centerbox {
+  text-align: center;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* =================================
+   INTERACTIVE LEAFLET MAPS
+================================= */
+
+/* Homepage map */
+#home-map {
+  width: 100%;
+  height: 380px;
+  margin: 16px 0;
+}
+
+/* American and National League maps */
+#league-map {
+  width: 100%;
+  height: 500px;
+  margin: 16px 0;
+}
+
+/* Hall of Fame map */
+#hof-map {
+  width: 100%;
+  height: 380px;
+  margin: 16px 0;
+}
+
+/* =================================
+   LEAFLET MAP POPUP PHOTOGRAPHS
+================================= */
+
+.leaflet-popup-content .popup-img {
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 6px 0;
+  border-radius: 4px;
+}
+
+/* =================================
+   YOUTUBE VIDEO
+================================= */
+
+.video-container {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin: 20px auto;
+  aspect-ratio: 16 / 9;
+}
+
+.video-container iframe {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  border: 0;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+  background-color: ivory;
+  padding: 1% 2%;
+  text-align: center;
+}
+
+/* =================================
+   RESPONSIVE LAYOUT
+================================= */
+
+@media screen and (max-width: 768px) {
+
+  .wrapper {
+    width: 95%;
+  }
+
+  h1 {
+    font-size: 220%;
+  }
+
+  #home-map,
+  #league-map,
+  #hof-map {
+    height: 350px;
+  }
+
+  main {
+    padding: 3%;
+  }
+
+}

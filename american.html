@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>American League Baseball Stadiums</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+<div class="wrapper">
+
+<header>
+<h1>American League Stadiums</h1>
+</header>
+
+<nav>
+<a href="index.html">Home</a> |
+<a href="american.html">American Teams</a> |
+<a href="national.html">National Teams</a> |
+<a href="hall.html">Hall of Fame</a>
+</nav>
+
+<main>
+<h2>The Stadiums by State!</h2>
+
+<div id="league-map"></div>
+
+<h3><strong>American East:</strong></h3>
+
+<div class="centerbox">
+
+<div id="fenway">
+<p>Fenway Park</p>
+<img src="redsox.jpg" width="475" height="375" alt="Fenway Park">
+<p>Boston Red Sox vs Minnesota Twins - Jul 08, 08.
+Section - 23 Row - 11 Seat - 12</p>
+</div>
+
+<div id="yankees">
+<p>Yankee Stadium</p>
+<img src="yankees.jpg" width="475" height="375" alt="Yankee Stadium">
+<p>The Final Season - New York Yankees vs Tampa Bay Rays - Jul 09, 09.
+Box - BX526 Row - E Seat - 2</p>
+</div>
+
+<div id="tropicana">
+<p>Tropicana Field</p>
+<img src="rays.jpg" width="475" height="375" alt="Tropicana Field">
+<p>Tampa Bay Devil Rays vs Boston Red Sox - Jul 03, 06.
+Section - 123 Row - FF Seat - 6</p>
+</div>
+
+<div id="skydome">
+<p>SkyDome</p>
+<img src="bluejays.jpg" width="475" height="375" alt="SkyDome">
+<p>Tampa Bay Devil Rays vs Toronto Blue Jays - Jul 23, 04.
+Aisle - 114 Row - 12 Seat - 4</p>
+</div>
+
+<div id="camden">
+<p>Camden Yards</p>
+<img src="orioles2.jpg" width="475" height="375" alt="Camden Yards">
+<p>Baltimore Orioles vs Texas Rangers - Sept 06, 09.</p>
+</div>
+
+</div>
+
+<h3><strong>American Central:</strong></h3>
+
+<div class="centerbox">
+
+<div id="comerica">
+<p>Comerica Park</p>
+<img src="tigers.jpg" width="475" height="375" alt="Comerica Park">
+<p>Detroit Tigers vs New York Yankees - Jun 29, 00 (Yankees 8–0).
+Sect - 333 Row - 9 Seat - 5</p>
+</div>
+
+<div id="jacobs">
+<p>Jacobs Field</p>
+<img src="indians.jpg" width="475" height="375" alt="Jacobs Field">
+<p>Cleveland Indians vs Minnesota Twins - Jun 30, 00.
+Section - 528 Row - U Seat - 4</p>
+</div>
+
+<div id="comiskey">
+<p>Comiskey Park</p>
+<img src="whitesox.jpg" width="475" height="375" alt="Comiskey Park">
+<p>Chicago White Sox vs Boston Red Sox - Jul 01, 00.
+Box - BX312 Row - 1 Seat 7</p>
+</div>
+
+<div id="twins">
+<p>HHH Metrodome -- Old Stadium</p>
+<img src="twins.jpg" width="475" height="375" alt="HHH Metrodome">
+
+<p>Target Field -- New Stadium</p>
+<img src="twins2.jpg" width="475" height="375" alt="Target Field">
+
+<p>Minnesota Twins vs Pittsburgh Pirates - Jun 17, 09.
+Sec - 127 Row - 9 Seat - 11<br>
+Minnesota Twins vs Tampa Bay Rays - Jul 02, 10.
+Sec - 124 Row - 14 Seat - 8</p>
+</div>
+
+<div id="kauffman">
+<p>Kauffman Stadium</p>
+<img src="royals.jpg" width="475" height="375" alt="Kauffman Stadium">
+<p>Kansas City Royals vs Detroit Tigers - Aug 10, 01.
+Sect - 117 Row - A Seat 2</p>
+</div>
+
+</div>
+
+<h3><strong>American West:</strong></h3>
+
+<div class="centerbox">
+
+<div id="minutemaid">
+<p>Minute Maid Park</p>
+<img src="astros.jpg" width="475" height="375" alt="Minute Maid Park">
+<p>Houston Astros vs St. Louis Cardinals - Jul 06, 06.
+Sect - 132 Row - 29 Seat - 16</p>
+</div>
+
+<div id="angel">
+<p>Angel Stadium of Anaheim</p>
+<img src="angels.jpg" width="475" height="375" alt="Angel Stadium of Anaheim">
+<p>Angels vs Los Angeles Dodgers - Jun 19, 09.
+Sect - V531 Row - A Seat - 13</p>
+</div>
+
+<div id="oakland">
+<p>Oakland - Alameda County Coliseum (Network Coliseum)</p>
+<img src="athletics.jpg" width="475" height="375" alt="Oakland Coliseum">
+<p>Oakland Athletics vs Detroit Tigers - Aug 04, 02</p>
+</div>
+
+<div id="safeco">
+<p>Safeco Field</p>
+<img src="mariners.jpg" width="475" height="375" alt="Safeco Field">
+<p>Seattle Mariners vs Toronto Blue Jays - Aug 08, 02</p>
+</div>
+
+<div id="ameriquest">
+<p>Ameriquest Field in Arlington</p>
+<img src="rangers.jpg" width="475" height="375" alt="Ameriquest Field in Arlington">
+<p>Texas Rangers vs Minnesota Twins - Jul 07, 06.
+Sect - 34 Row - 25 Seat - 6</p>
+</div>
+
+</div>
+
+</main>
+
+<footer>
+<small>
+Major League Baseball<br>
+Copyright 2026
+</small>
+</footer>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+const AL_STADIUMS = [
+
+    // American Central
+    {
+      id: 'comerica',
+      name: 'Comerica Park',
+      date: '06/29/2000',
+      coords: [42.3390, -83.0485],
+      image: 'tigers.jpg',
+      note: 'Trip opener: Yankees 8–0 Tigers (Sect 333, Row 9, Seat 5)',
+      pinFirst: true
+    },
+    {
+      id: 'jacobs',
+      name: 'Jacobs Field',
+      date: '06/30/2000',
+      coords: [41.4962, -81.6852],
+      image: 'indians.jpg',
+      note: 'Indians vs. Twins (Sect 528, Row U, Seat 4)'
+    },
+    {
+      id: 'comiskey',
+      name: 'Comiskey Park',
+      date: '07/01/2000',
+      coords: [41.8299, -87.6338],
+      image: 'whitesox.jpg',
+      note: 'White Sox vs. Red Sox (Box BX312, Row 1, Seat 7)'
+    },
+    {
+      id: 'twins',
+      name: 'Target Field / HHH Metrodome',
+      date: '06/17/2009',
+      coords: [44.9817, -93.2776],
+      image: 'twins2.jpg',
+      note: 'Twins vs. Pirates (Sec 127, Row 9, Seat 11)'
+    },
+    {
+      id: 'kauffman',
+      name: 'Kauffman Stadium',
+      date: '08/10/2001',
+      coords: [39.0517, -94.4803],
+      image: 'royals.jpg',
+      note: 'Royals vs. Tigers (Sect 117, Row A, Seat 2)'
+    },
+
+    // American East
+    {
+      id: 'fenway',
+      name: 'Fenway Park',
+      date: '07/08/2008',
+      coords: [42.3467, -71.0972],
+      image: 'redsox.jpg',
+      note: 'Red Sox vs. Twins (Sect 23, Row 11, Seat 12)'
+    },
+    {
+      id: 'yankees',
+      name: 'Yankee Stadium (Original)',
+      date: '07/09/2009',
+      coords: [40.8270, -73.9280],
+      image: 'yankees.jpg',
+      note: 'Yankees vs. Rays (Box BX526, Row E, Seat 2)'
+    },
+    {
+      id: 'tropicana',
+      name: 'Tropicana Field',
+      date: '07/03/2006',
+      coords: [27.7682, -82.6534],
+      image: 'rays.jpg',
+      note: 'Devil Rays vs. Red Sox (Sect 123, Row FF, Seat 6)'
+    },
+    {
+      id: 'skydome',
+      name: 'SkyDome',
+      date: '07/23/2004',
+      coords: [43.6414, -79.3894],
+      image: 'bluejays.jpg',
+      note: 'Blue Jays vs. Devil Rays (Aisle 114, Row 12, Seat 4)'
+    },
+    {
+      id: 'camden',
+      name: 'Oriole Park at Camden Yards',
+      date: '09/06/2009',
+      coords: [39.2838, -76.6217],
+      image: 'orioles2.jpg',
+      note: 'Orioles vs. Rangers'
+    },
+
+    // American West
+    {
+      id: 'minutemaid',
+      name: 'Minute Maid Park',
+      date: '07/06/2006',
+      coords: [29.7573, -95.3555],
+      image: 'astros.jpg',
+      note: 'Astros vs. Cardinals (Sect 132, Row 29, Seat 16)'
+    },
+    {
+      id: 'angel',
+      name: 'Angel Stadium of Anaheim',
+      date: '06/19/2009',
+      coords: [33.8003, -117.8827],
+      image: 'angels.jpg',
+      note: 'Angels vs. Dodgers (Sect V531, Row A, Seat 13)'
+    },
+    {
+      id: 'oakland',
+      name: 'Oakland-Alameda County Coliseum',
+      date: '08/04/2002',
+      coords: [37.7516, -122.2005],
+      image: 'athletics.jpg',
+      note: 'Athletics vs. Tigers'
+    },
+    {
+      id: 'safeco',
+      name: 'Safeco Field',
+      date: '08/08/2002',
+      coords: [47.5914, -122.3325],
+      image: 'mariners.jpg',
+      note: 'Mariners vs. Blue Jays'
+    },
+    {
+      id: 'ameriquest',
+      name: 'Ameriquest Field in Arlington',
+      date: '07/07/2006',
+      coords: [32.7513, -97.0828],
+      image: 'rangers.jpg',
+      note: 'Rangers vs. Twins (Sect 34, Row 25, Seat 6)'
+    }
+];
+
+// Initialize the American League map
+const map = L.map('league-map').setView([39.8, -98.5], 4);
+
+// OpenStreetMap tile layer
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+
+// Add stadium markers and popups
+const bounds = [];
+let startMarker = null;
+
+AL_STADIUMS.forEach(s => {
+    const marker = L.marker(s.coords).addTo(map);
+
+    marker.bindPopup(
+        `<strong>${s.name}</strong><br>` +
+        `Visited: ${s.date}<br>` +
+        `<img src="${s.image}" alt="${s.name}" class="popup-img"><br>` +
+        `${s.note}<br>` +
+        `<a href="#${s.id}">Jump to recap</a>`
+    );
+
+    bounds.push(s.coords);
+
+    if (s.pinFirst) {
+        startMarker = marker;
+    }
+});
+
+// Fit map to all 15 stadium locations
+map.fitBounds(bounds, {
+    padding: [30, 30]
+});
+
+// Open Comerica Park popup first
+if (startMarker) {
+    startMarker.openPopup();
+}
+</script>
+
+</body>
+</html>

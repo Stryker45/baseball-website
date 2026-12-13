@@ -1,0 +1,125 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Baseball Stadium Trip</title>
+<link href="style.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+<div class="wrapper">
+
+<header>
+<h1>Baseball Stadiums in America</h1>
+</header>
+
+<nav>
+<a href="index.html">Home</a>  |  
+<a href="american.html">American Teams</a>  |   
+<a href="national.html">National Teams</a>  |  
+<a href="hall.html">Hall of Fame</a> 
+</nav>
+<main>
+
+<h2>Experience the Magic</h2>
+
+<div id="home-map"></div>
+
+<div class="centerbox">
+<img src="panorama.jpg" width="475" height="375" alt="Baseball stadium panorama">
+</div><!--this closes my center box div-->
+
+<p>For many years baseball was America's past time! Fans alike would watch baseball either in their homes or
+in a sports bar or in the stadium. And every year they would honor many types of fans, weather it was Veterans, Breast Cancer Survivors, Fathers, or Mothers. Baseball is for every age and everyone.</p>
+<p>Have you ever been to a baseball game, seen it on TV on your friend's TV, at a Sports Bar or Streamed it through your phone. Well I can show what it's like to travel across the country...</p>
+
+<p>So come along for the journey with me as I take you across America and Canada as I traveled to watch Baseball...9 years, 6 months and 19 days!</p>
+
+<div class="centerbox">
+<img src="roadtrips.jpg" width="475" height="375" alt="Baseball road trips">
+</div><!--this closes my centerbox div-->
+
+<div class="centerbox">
+<img src="orioles.jpg" width="90" height="90" alt="Baltimore Orioles">
+<p>Baltimore Orioles</p>
+</div><!--this closes my centerbox div-->
+
+</main>
+
+<footer>
+<small>Major League Baseball<br>
+Copyright 2026</small>
+</footer>
+
+</div><!--this closes my wrapper div-->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const ALL_STOPS = [
+    // American League
+    { id: 'comerica', name: 'Comerica Park', page: 'american.html', date: '06/29/2000', coords: [42.3390, -83.0485], image: 'tigers.jpg', note: 'AL — Trip opener: Yankees 8–0 Tigers', pinFirst: true },
+    { id: 'jacobs', name: 'Jacobs Field', page: 'american.html', date: '06/30/2000', coords: [41.4962, -81.6852], image: 'indians.jpg', note: 'AL — Indians vs. Twins' },
+    { id: 'comiskey', name: 'Comiskey Park', page: 'american.html', date: '07/01/2000', coords: [41.8299, -87.6338], image: 'whitesox.jpg', note: 'AL — White Sox vs. Red Sox' },
+    { id: 'twins', name: 'Target Field / HHH Metrodome', page: 'american.html', date: '06/17/2009', coords: [44.9817, -93.2776], image: 'twins2.jpg', note: 'AL — Twins vs. Pirates' },
+    { id: 'kauffman', name: 'Kauffman Stadium', page: 'american.html', date: '08/10/2001', coords: [39.0517, -94.4803], image: 'royals.jpg', note: 'AL — Royals vs. Tigers' },
+    { id: 'fenway', name: 'Fenway Park', page: 'american.html', date: '07/08/2008', coords: [42.3467, -71.0972], image: 'redsox.jpg', note: 'AL — Red Sox vs. Twins' },
+    { id: 'yankees', name: 'Yankee Stadium (Original)', page: 'american.html', date: '07/09/2009', coords: [40.8270, -73.9280], image: 'yankees.jpg', note: 'AL — Yankees vs. Rays' },
+    { id: 'tropicana', name: 'Tropicana Field', page: 'american.html', date: '07/03/2006', coords: [27.7682, -82.6534], image: 'rays.jpg', note: 'AL — Devil Rays vs. Red Sox' },
+    { id: 'skydome', name: 'SkyDome', page: 'american.html', date: '07/23/2004', coords: [43.6414, -79.3894], image: 'bluejays.jpg', note: 'AL — Blue Jays vs. Devil Rays' },
+    { id: 'camden', name: 'Oriole Park at Camden Yards', page: 'american.html', date: '09/06/2009', coords: [39.2838, -76.6217], image: 'orioles2.jpg', note: 'AL — Orioles vs. Rangers' },
+    { id: 'minutemaid', name: 'Minute Maid Park', page: 'american.html', date: '07/06/2006', coords: [29.7573, -95.3555], image: 'astros.jpg', note: 'AL — Astros vs. Cardinals' },
+    { id: 'angel', name: 'Angel Stadium of Anaheim', page: 'american.html', date: '06/19/2009', coords: [33.8003, -117.8827], image: 'angels.jpg', note: 'AL — Angels vs. Dodgers' },
+    { id: 'oakland', name: 'Oakland-Alameda County Coliseum', page: 'american.html', date: '08/04/2002', coords: [37.7516, -122.2005], image: 'athletics.jpg', note: 'AL — Athletics vs. Tigers' },
+    { id: 'safeco', name: 'Safeco Field', page: 'american.html', date: '08/08/2002', coords: [47.5914, -122.3325], image: 'mariners.jpg', note: 'AL — Mariners vs. Blue Jays' },
+    { id: 'ameriquest', name: 'Ameriquest Field in Arlington', page: 'american.html', date: '07/07/2006', coords: [32.7513, -97.0828], image: 'rangers.jpg', note: 'AL — Rangers vs. Twins' },
+
+    // National League
+    { id: 'milwaukee', name: 'Milwaukee County Stadium', page: 'national.html', date: '07/02/2000', coords: [43.0282, -87.9739], image: 'brewers.jpg', note: 'NL — Brewers vs. Cubs' },
+    { id: 'wrigley', name: 'Wrigley Field', page: 'national.html', date: '07/03/2000', coords: [41.9484, -87.6553], image: 'cubs.jpg', note: 'NL — Cubs vs. Pirates' },
+    { id: 'busch', name: 'Busch Stadium (II)', page: 'national.html', date: '07/04/2000', coords: [38.6238, -90.1925], image: 'cardinals.jpg', note: 'NL — Cardinals vs. Reds' },
+    { id: 'cinergy', name: 'Cinergy Field', page: 'national.html', date: '08/11/2001', coords: [39.0967, -84.5083], image: 'reds.jpg', note: 'NL — Reds vs. Rockies' },
+    { id: 'pnc', name: 'PNC Park', page: 'national.html', date: '07/20/2004', coords: [40.4469, -80.0057], image: 'pirates.jpg', note: 'NL — Expos vs. Pirates' },
+    { id: 'turner', name: 'Turner Field', page: 'national.html', date: '07/04/2006', coords: [33.7353, -84.3895], image: 'braves.jpg', note: 'NL — Braves vs. Cardinals' },
+    { id: 'dolphin', name: 'Dolphin Stadium', page: 'national.html', date: '07/02/2006', coords: [25.9580, -80.2389], image: 'marlins.jpg', note: 'NL — Marlins vs. Red Sox' },
+    { id: 'shea', name: 'Shea Stadium', page: 'national.html', date: '07/12/2008', coords: [40.7556, -73.8481], image: 'mets.jpg', note: 'NL — Mets vs. Rockies' },
+    { id: 'citizens', name: 'Citizens Bank Park', page: 'national.html', date: '07/10/2008', coords: [39.9061, -75.1665], image: 'phillies.jpg', note: 'NL — Phillies vs. Cardinals' },
+    { id: 'nationals', name: 'Olympic Stadium / Nationals Park', page: 'national.html', date: '07/24/2004 & 07/11/2008', coords: [38.8730, -77.0074], image: 'nationals.jpg', note: 'NL — Expos / Nationals' },
+    { id: 'bankone', name: 'Bank One Ballpark', page: 'national.html', date: '08/09/2002', coords: [33.4453, -112.0667], image: 'diamondbacks.jpg', note: 'NL — Diamondbacks vs. Marlins' },
+    { id: 'coors', name: 'Coors Field', page: 'national.html', date: '08/11/2002', coords: [39.7559, -104.9942], image: 'rockies.jpg', note: 'NL — Cubs vs. Rockies' },
+    { id: 'dodger', name: 'Dodger Stadium', page: 'national.html', date: '08/07/2002', coords: [34.0739, -118.2400], image: 'dodgers.jpg', note: 'NL — Dodgers vs. Pirates' },
+    { id: 'qualcomm', name: 'Qualcomm Stadium', page: 'national.html', date: '08/08/2002', coords: [32.7831, -117.1196], image: 'padres.jpg', note: 'NL — Padres vs. Phillies' },
+    { id: 'pacbell', name: 'Pacific Bell Park', page: 'national.html', date: '08/06/2002', coords: [37.7786, -122.3893], image: 'giants.jpg', note: 'NL — Giants vs. Cubs' },
+
+    // Hall of Fame Finale
+    { id: 'hof', name: 'National Baseball Hall of Fame', page: 'hall.html', date: 'Finale', coords: [42.6999, -74.9233], image: 'halloffame.jpg', note: 'Cooperstown, NY — The Finale!' }
+  ];
+
+const map = L.map('home-map').setView([39.8, -98.5], 4);
+
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+
+  const bounds = [];
+  let startMarker = null;
+
+  ALL_STOPS.forEach(s => {
+    const marker = L.marker(s.coords).addTo(map);
+    marker.bindPopup(
+      `<strong>${s.name}</strong><br>` +
+      `Visited: ${s.date}<br>` +
+      `<img src="${s.image}" alt="${s.name}" class="popup-img"><br>` +
+      `${s.note}<br>` +
+      `<a href="${s.page}#${s.id}">Open page recap</a>`
+    );
+    bounds.push(s.coords);
+    if (s.pinFirst) startMarker = marker;
+  });
+
+  map.fitBounds(bounds, { padding: [30, 30] });
+  if (startMarker) startMarker.openPopup();
+</script>
+</body>
+</html>
